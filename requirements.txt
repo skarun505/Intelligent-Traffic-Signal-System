@@ -1,25 +1,28 @@
 # Intelligent Traffic Signal System - Dependencies
-# Python 3.10+ required
+
+# Build Tools (Critical for Render)
+setuptools
+wheel
 
 # Core Dependencies
-opencv-python==4.8.1.78
-numpy==1.24.3
+opencv-python-headless  # Headless version is better for Cloud/Render
+numpy
 
 # YOLO Object Detection
-ultralytics==8.0.200
+ultralytics
 
 # Web Framework
-flask==3.0.0
-flask-cors==4.0.0
+flask
+flask-cors
 
-# Machine Learning (for clustering)
-scikit-learn==1.3.2
+# Machine Learning
+scikit-learn
 
 # Video Streaming
-Pillow==10.1.0
+Pillow
 
 # Utilities
-python-dotenv==1.0.0
+python-dotenv
 
-# Production Server (Required for Render)
+# Production Server
 gunicorn
