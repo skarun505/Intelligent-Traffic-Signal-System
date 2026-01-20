@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Traffic Signal System | Live Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🚦</div>
+                    <div class="logo-text">
+                        <h1>Intelligent Traffic Signal System</h1>
+                        <p>Live Vehicle Detection & Dynamic Signal Control</p>
+                    </div>
+                </div>
+                <div class="header-status">
+                    <span class="status-indicator live"></span>
+                    <span>LIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Video Feed -->
+            <section class="video-section">
+                <div class="video-container">
+                    <div class="video-header">
+                        <h2>📹 Live Camera Feed</h2>
+                        <div class="fps-counter">
+                            <span id="fps">0</span> FPS
+                        </div>
+                    </div>
+                    <div class="video-wrapper">
+                        <img id="video-feed" src="/video_feed" alt="Live Video Feed">
+                        <div class="video-overlay">
+                            <div class="overlay-item top-left">
+                                <span class="label">Vehicles Detected</span>
+                                <span class="value" id="active-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Dashboard -->
+            <aside class="dashboard-section">
+                <!-- Traffic Signal -->
+                <div class="card signal-card">
+                    <h3>🚥 Traffic Signal</h3>
+                    <div class="signal-display">
+                        <div class="traffic-light">
+                            <div class="light red" id="light-red"></div>
+                            <div class="light yellow" id="light-yellow"></div>
+                            <div class="light green" id="light-green"></div>
+                        </div>
+                        <div class="signal-info">
+                            <div class="signal-state" id="signal-state">RED</div>
+                            <div class="timer">
+                                <span class="timer-value" id="timer">0</span>
+                                <span class="timer-label">seconds remaining</span>
+                            </div>
+                            <div class="duration-info">
+                                Green Duration: <span id="green-duration">20</span>s
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Traffic Density -->
+                <div class="card density-card">
+                    <h3>📊 Traffic Density</h3>
+                    <div class="density-display">
+                        <div class="density-badge" id="density-badge">LOW</div>
+                        <div class="density-score">
+                            <span class="score-label">Traffic Score</span>
+                            <span class="score-value" id="traffic-score">0.0</span>
+                        </div>
+                        <div class="density-bar">
+                            <div class="bar-fill" id="density-bar"></div>
+                            <div class="bar-markers">
+                                <span>0</span>
+                                <span>10</span>
+                                <span>25</span>
+                                <span>50+</span>
+                            </div>
+                        </div>
+                        <div class="density-legend">
+                            <span class="legend-item low">Low (&lt;10)</span>
+                            <span class="legend-item medium">Medium (10-25)</span>
+                            <span class="legend-item high">High (&gt;25)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vehicle Count -->
+                <div class="card count-card">
+                    <h3>🚗 Vehicle Count</h3>
+                    <div class="total-count">
+                        <span class="count-number" id="total-count">0</span>
+                        <span class="count-label">Total Vehicles</span>
+                    </div>
+                    <div class="class-counts" id="class-counts">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Lane Stats -->
+                <div class="card lane-card">
+                    <h3>🛣️ Lane Statistics</h3>
+                    <div class="lane-stats" id="lane-stats">
+                        <div class="lane">
+                            <span class="lane-name">Lane 1</span>
+                            <span class="lane-count" id="lane-1">0</span>
+                        </div>
+                        <div class="lane">
+                            <span class="lane-name">Lane 2</span>
+                            <span class="lane-count" id="lane-2">0</span>
+                        </div>
+                        <div class="lane">
+                            <span class="lane-name">Lane 3</span>
+                            <span class="lane-count" id="lane-3">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="card controls-card">
+                    <h3>⚙️ Controls</h3>
+                    <div class="controls">
+                        <button class="btn btn-reset" onclick="resetCounts()">
+                            🔄 Reset Counts
+                        </button>
+                    </div>
+
+                    <div class="mode-selector">
+                        <h4>📹 Video Source</h4>
+                        <div class="mode-buttons">
+                            <button class="btn btn-mode active" id="btn-camera" onclick="switchToCamera()">
+                                📷 Live Camera
+                            </button>
+                            <button class="btn btn-mode" id="btn-upload"
+                                onclick="document.getElementById('video-upload').click()">
+                                📁 Upload Video
+                            </button>
+                        </div>
+                        <input type="file" id="video-upload" accept="video/mp4,video/avi,video/mov,video/mkv,video/webm"
+                            style="display: none;" onchange="handleVideoUpload(this)">
+                        <div id="upload-status" class="upload-status"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Intelligent Traffic Signal System | CSE / AI / DS / ECE Final Year Project</p>
+            <p>Using YOLOv8 | OpenCV | Flask | Real-time Processing</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+
+</html>
